@@ -1,9 +1,17 @@
 # Concert history
 
-59 shows, 47 artists. Generated 2026-09-06 from the private master — see the README for what is and isn't published here.
+62 shows, 48 artists. Generated 2026-11-29 from the private master — see the README for what is and isn't published here.
 
 ## 2026
 
+- **Nov 27** — **Blue October** — The Pavilion at Toyota Music Factory · Irving, TX _(Foiled 20th Anniversary World Tour)_
+  - also on the bill: Jess Woodland
+  - First of two nights at this venue — they also play Nov 28. Foiled turned 20 in April.
+- **Nov 14** — **Alton Brown** — UT Tyler Cowan Center · Tyler, TX _(An Evening of Alton Brown)_
+  - Saturday, 7:30 pm. Live show mixing food, science, music and storytelling — not a concert, but a night out all the same. No opener
+- **Sep 30** — **Five Finger Death Punch** — Dickies Arena · Fort Worth, TX _(20th Anniversary World Tour)_
+  - also on the bill: Cody Jinks, Eva Under Fire
+  - 48-city run marking two decades. Cody Jinks grew up near Fort Worth and fronted a thrash band before going country.
 - **Aug 21** — **Avenged Sevenfold** — Dos Equis Pavilion · Dallas, TX _(North American Tour 2026)_ — *missed*
   - also on the bill: Good Charlotte
   - Had tickets but had to cancel last minute, sadly. Doors were 6, show 7.
