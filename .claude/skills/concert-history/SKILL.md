@@ -43,6 +43,7 @@ published, and only with a date that has passed. Public copies drop `seat`, `com
 4. **Record it** in the master: add, correct, or change status. Never just describe the result.
 5. **Log what's still unknown** as the show's `question`, so it surfaces in "Still to find out".
 6. **Rebuild** when the repo is available, and say what the public copy will and won't show.
+7. **Re-sync the Claude project** after every rebuild: write the Mac's `stub-pile-data.json`, `stub-pile.html` and `stub-pile.jsx` to the project (`claude/stub-pile-data.json`, `claude/stub-pile.html`, `stub-pile.jsx`). The project copy is the only private view reachable away from the Mac, so a skipped sync means the owner can't see upcoming shows from other devices.
 
 ## Recording rules
 
