@@ -1,7 +1,21 @@
 {
-  "generated": "2026-11-29",
-  "count": 62,
+  "generated": "2026-12-05",
+  "count": 63,
   "items": [
+    {
+      "date": "2026-12-04",
+      "band": "Trapt",
+      "headliner": "",
+      "support": "",
+      "tour": "",
+      "venue": "Love & War in Texas",
+      "city": "Plano, TX",
+      "status": "attended",
+      "tags": "hard rock",
+      "rating": 0,
+      "notes": "Friday; doors 6:30, show 8. $30 GA. No opener listed at booking.",
+      "question": ""
+    },
     {
       "date": "2026-11-27",
       "band": "Blue October",
@@ -55,7 +69,7 @@
       "status": "missed",
       "tags": "metal",
       "rating": 0,
-      "notes": "Had tickets but had to cancel last minute, sadly. Doors were 6, show 7.",
+      "notes": "Had tickets but had to cancel last minute, sadly — nobody made it. Doors were 6, show 7.",
       "question": ""
     },
     {
@@ -419,7 +433,7 @@
       "status": "attended",
       "tags": "alt rock",
       "rating": 0,
-      "notes": "First of two Bomb Factory nights with them — the MCID show followed 18 months later.",
+      "notes": "Friday; doors 7, show 8. First of two Bomb Factory nights with them — the MCID show followed 18 months later.",
       "question": ""
     },
     {
@@ -658,7 +672,7 @@
       "tags": "comedy, spoken word",
       "rating": 0,
       "notes": "Thursday, 8 pm. The Tampa and Dallas nights of this tour were released as a live album.",
-      "question": "Confirm the companion on this night vs. the 2010 Addison show."
+      "question": ""
     },
     {
       "date": "2011-11-12",
@@ -714,7 +728,7 @@
       "tags": "comedy",
       "rating": 0,
       "notes": "Wednesday; second night of a two-night, two-shows-a-night run (Oct 5–6, 8 and 10 pm). Carolla's first time performing in the Dallas area, a month before his first book came out. Remembered as Dallas — the Improv is in Addison.",
-      "question": "8 pm or 10 pm show, and who came along?"
+      "question": "8 pm or 10 pm show?"
     },
     {
       "date": "2009-11-02",

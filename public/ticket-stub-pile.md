@@ -1,9 +1,11 @@
 # Concert history
 
-62 shows, 48 artists. Generated 2026-11-29 from the private master — see the README for what is and isn't published here.
+63 shows, 49 artists. Generated 2026-12-05 from the private master — see the README for what is and isn't published here.
 
 ## 2026
 
+- **Dec 4** — **Trapt** — Love & War in Texas · Plano, TX
+  - Friday; doors 6:30, show 8. $30 GA. No opener listed at booking.
 - **Nov 27** — **Blue October** — The Pavilion at Toyota Music Factory · Irving, TX _(Foiled 20th Anniversary World Tour)_
   - also on the bill: Jess Woodland
   - First of two nights at this venue — they also play Nov 28. Foiled turned 20 in April.
@@ -14,7 +16,7 @@
   - 48-city run marking two decades. Cody Jinks grew up near Fort Worth and fronted a thrash band before going country.
 - **Aug 21** — **Avenged Sevenfold** — Dos Equis Pavilion · Dallas, TX _(North American Tour 2026)_ — *missed*
   - also on the bill: Good Charlotte
-  - Had tickets but had to cancel last minute, sadly. Doors were 6, show 7.
+  - Had tickets but had to cancel last minute, sadly — nobody made it. Doors were 6, show 7.
 - **Aug 14** — **Muse** — Dos Equis Pavilion · Dallas, TX _(The Wow! Signal Tour)_
   - also on the bill: Portugal. The Man, The Temper Trap
   - Portugal. The Man and The Temper Trap opened. Map of the Problematique carried a Rage Against the Machine 'Calm Like a Bomb' outro; 'Hanging in Victory Square' got a rare half-performance.
@@ -107,7 +109,7 @@
   - also on the bill: 10 Years, The Dead Deads
 - **Mar 23** — **Highly Suspect** — The Bomb Factory · Dallas, TX
   - also on the bill: The Unlikely Candidates
-  - First of two Bomb Factory nights with them — the MCID show followed 18 months later.
+  - Friday; doors 7, show 8. First of two Bomb Factory nights with them — the MCID show followed 18 months later.
 - **Mar 3** — **AWOLNATION** — The Pavilion at Toyota Music Factory · Irving, TX _(Here Come the Runts Tour)_
   - also on the bill: Nothing But Thieves, Irontom
 
