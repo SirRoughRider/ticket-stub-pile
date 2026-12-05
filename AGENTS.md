@@ -20,6 +20,25 @@ This is the **public** half of a two-repo setup. Read this before changing anyth
 - People's names go in `companions` only. `notes`, `tour`, `support` and `question` are
   published, and the build refuses to run if a companion's name shows up in them.
 
+## Setting up the private repo
+
+Do this only if the private repo doesn't exist yet: a fresh start, a lost repo, or your own
+copy of this project. The build stops with "master not found" until it exists.
+
+1. On GitHub, create a new **empty, private** repository named `ticket-stub-pile-private`
+   (no README, license or .gitignore). Double-check it's set to private.
+2. Clone it beside this repo, so the two folders are siblings.
+3. From this repo, run `python3 build/init_private.py`. It writes the private repo's
+   `README.md`, `AGENTS.md`, `CLAUDE.md` (from `build/private-template/`) and an empty
+   `stub-pile-data.json`, then runs `build.py --private-only` to generate the private tracker.
+   It never overwrites existing files, and it never touches this repo's `public/` or `docs/`.
+4. Commit and push the private repo.
+5. Add shows to the master and rebuild as below. A different folder name works with
+   `--dir PATH` for the setup and `--master PATH` for the build.
+
+To change what a new private repo starts with, edit `build/private-template/*.tmpl`.
+Those templates are the source of the private repo's README and AGENTS.md.
+
 ## Workflow
 
 ```sh

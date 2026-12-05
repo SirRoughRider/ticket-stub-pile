@@ -1,0 +1,24 @@
+# Ticket Stub Pile — private record
+
+**Private repository. Never make it public.** This repo holds only the private data
+behind [{{PUBLIC_NAME}}](https://github.com/{{PUBLIC_REPO}}). The build,
+the skill, the page templates and the public files all live in that repo.
+
+```
+stub-pile-data.json   THE MASTER. Every show, with companions, seats, links and future shows.
+stub-pile.html        private tracker with all data baked in (open it on your phone). Generated.
+stub-pile.jsx         same tracker as a React component. Generated.
+stub-pile-shows.jsx   SHOWS array only. Generated.
+```
+
+## Editing
+
+`stub-pile-data.json` is the only file you edit by hand. You can edit it right here on
+github.com. People's names go in `companions` only, because `notes`, `tour`, `support`
+and `question` are published.
+
+After an edit, run a rebuild so the tracker pages and the public copy catch up. The steps
+are in [`AGENTS.md`](AGENTS.md) here, and in full in the public repo's `AGENTS.md`.
+
+Edits made inside the tracker page live only in that page's memory. To keep them, use
+**Export → .json** and commit the download here as `stub-pile-data.json`.

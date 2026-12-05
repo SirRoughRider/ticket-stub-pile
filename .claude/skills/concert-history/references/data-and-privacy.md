@@ -25,6 +25,7 @@ public/ticket-stub-pile.csv    same rows, flat. Committed. Generated.
 public/ticket-stub-pile.md     same rows by year, readable. Committed. Generated.
 docs/index.html            public tracker page for GitHub Pages. Committed. Generated.
 build/build.py             the generator. build/*.tmpl are the page templates.
+build/init_private.py      one-time setup of the private repo (templates in build/private-template/).
 ```
 
 "Generated" means: never hand-edit; change the master or the template and rebuild.

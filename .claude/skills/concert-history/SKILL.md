@@ -27,6 +27,10 @@ commit and push `public/` and `docs/` here. Never hand-edit a generated file.
 `references/data-and-privacy.md` has the schema, the exact privacy rules, and the build steps;
 read it before touching data.
 
+If the private repo doesn't exist yet (the build says "master not found"), follow "Setting
+up the private repo" in the public repo's `AGENTS.md`: create an empty private repo, then
+run `python3 build/init_private.py`. Never put the master in the public repo as a workaround.
+
 Not every session can reach the repos. In plain chat, work on the JSON the person shares, hand
 back the updated JSON, and remind them to commit it to the private repo and rebuild.
 

@@ -4,6 +4,7 @@
     python3 build/build.py                # build everything
     python3 build/build.py --check        # verify derived files are current (CI / pre-commit)
     python3 build/build.py --master PATH  # master JSON somewhere other than the default
+    python3 build/build.py --private-only # private tracker only; leave public/ and docs/ alone
 
 The master lives in the private repo ticket-stub-pile-private, cloned beside this one
 (../ticket-stub-pile-private/stub-pile-data.json). A ./stub-pile-data.json in this folder,
@@ -180,10 +181,15 @@ def main():
     ap.add_argument("--master", default=default_master())
     ap.add_argument("--check", action="store_true", help="fail if any derived file is stale")
     ap.add_argument("--today", default=date.today().isoformat())
+    ap.add_argument("--private-only", action="store_true",
+                    help="write only the private tracker beside the master; leave public/ and docs/ untouched")
     a = ap.parse_args()
 
     if not os.path.exists(a.master):
-        sys.exit(f"master not found: {a.master}\nClone ticket-stub-pile-private beside this repo, or pass --master PATH.")
+        sys.exit(f"master not found: {a.master}\n"
+                 "Clone the private repo beside this one, or pass --master PATH.\n"
+                 "No private repo yet? See 'Setting up the private repo' in AGENTS.md, or run:\n"
+                 "  python3 build/init_private.py")
     master = json.loads(read(a.master))
     PRIV = os.path.dirname(os.path.abspath(a.master))
     items = normalise(master["items"])
@@ -215,24 +221,30 @@ def main():
 
     # ---- public outputs
     rows, leaks, names = public_rows(items, a.today)
-    if leaks:
-        print("REFUSING to build public files — a companion's name appears in public text:", file=sys.stderr)
-        for band, d, n in leaks:
-            print(f"  {band} {d}: '{n}'", file=sys.stderr)
-        print("Reword the note in stub-pile-data.json (or remove the name) and rebuild.", file=sys.stderr)
-        sys.exit(2)
-    pub_json = json.dumps({"generated": a.today, "count": len(rows), "items": rows}, indent=2, ensure_ascii=False) + "\n"
-    write(os.path.join(ROOT, "public", "ticket-stub-pile.json"), pub_json, outputs, a.check)
-    write(os.path.join(ROOT, "public", "ticket-stub-pile.csv"), public_csv(rows), outputs, a.check)
-    write(os.path.join(ROOT, "public", "ticket-stub-pile.md"), public_md(rows, a.today) + "\n", outputs, a.check)
-    pub_items = [{**{k: "" for k in ALL_FIELDS}, "rating": 0, **r, "id": seed_id(r["band"], r["date"])} for r in rows]
-    write(os.path.join(ROOT, "docs", "index.html"),
-          fill(html_t, json.dumps(pub_items, indent=2, ensure_ascii=False), len(rows), a.today, public=True), outputs, a.check)
+    if a.private_only:
+        rows = None
+    if rows is not None:
+        if leaks:
+            print("REFUSING to build public files — a companion's name appears in public text:", file=sys.stderr)
+            for band, d, n in leaks:
+                print(f"  {band} {d}: '{n}'", file=sys.stderr)
+            print("Reword the note in stub-pile-data.json (or remove the name) and rebuild.", file=sys.stderr)
+            sys.exit(2)
+        pub_json = json.dumps({"generated": a.today, "count": len(rows), "items": rows}, indent=2, ensure_ascii=False) + "\n"
+        write(os.path.join(ROOT, "public", "ticket-stub-pile.json"), pub_json, outputs, a.check)
+        write(os.path.join(ROOT, "public", "ticket-stub-pile.csv"), public_csv(rows), outputs, a.check)
+        write(os.path.join(ROOT, "public", "ticket-stub-pile.md"), public_md(rows, a.today) + "\n", outputs, a.check)
+        pub_items = [{**{k: "" for k in ALL_FIELDS}, "rating": 0, **r, "id": seed_id(r["band"], r["date"])} for r in rows]
+        write(os.path.join(ROOT, "docs", "index.html"),
+              fill(html_t, json.dumps(pub_items, indent=2, ensure_ascii=False), len(rows), a.today, public=True), outputs, a.check)
 
     # ---- report
     st = Counter(r["status"] for r in items)
     print(f"master: {count} shows  ({', '.join(f'{k} {v}' for k, v in sorted(st.items()))})  exported {exported}")
-    print(f"public: {len(rows)} shows  (companion names screened: {len(names)})")
+    if rows is None:
+        print("public: skipped (--private-only)")
+    else:
+        print(f"public: {len(rows)} shows  (companion names screened: {len(names)})")
     stale = [p for p, ok in outputs if not ok]
     for p, ok in outputs:
         print(("  ok     " if ok else ("  STALE  " if a.check else "  wrote  ")) + (os.path.relpath(p, ROOT) if os.path.abspath(p).startswith(ROOT + os.sep) else os.path.relpath(p, os.path.dirname(ROOT))))
