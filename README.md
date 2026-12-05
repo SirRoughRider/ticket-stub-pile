@@ -23,6 +23,7 @@ build/                  build.py + page templates. Turns the master into everyth
 public/                 ticket-stub-pile.json / .csv / .md — the public rows. Generated.
 docs/index.html         the tracker page, public data only. Generated. Served by GitHub Pages.
 .claude/skills/         the concert-history skill (method, schema, privacy contract).
+AGENTS.md               instructions for AI agents (CLAUDE.md imports it).
 scripts/pre-commit      guard: no private files, no stale outputs, no names in public files.
 .github/workflows/      the same guard, run on every push.
 ```
@@ -47,21 +48,9 @@ repeat the check.
 
 ## Working on it
 
-```sh
-# one-time
-ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
-
-# every change
-#   1. edit stub-pile-data.json in the private repo (cloned beside this one)
-#   2. rebuild — reads the master from there, writes the private tracker back beside it
-python3 build/build.py
-#   3. commit and push both repos — the hook re-runs the checks here
-```
-
-`python3 build/build.py --check` reports whether anything is stale without writing.
-
-Edits made inside the tracker page live only in that page's memory. To keep them, use
-**Export → .json** and make that download the new master, then rebuild.
+Edit the master in the private repo, run `python3 build/build.py` here, and commit both
+repos. [`AGENTS.md`](AGENTS.md) has the full steps and rules. It's written for AI
+agents, but it doubles as the maintainer's checklist.
 
 ## The tracker
 
