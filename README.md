@@ -6,7 +6,7 @@ A verified log of nights out — concerts mostly, plus comedy, theater and the o
 taping — kept two ways:
 
 - **The private record** — every show, who came along, seats, links, and what's coming up.
-  It lives only on my computer.
+  It lives in a separate private repository.
 - **The public record** — the shows I've been to (and the odd one I missed), with the people
   and the future stripped out. That's what this repository publishes: browse
   [`public/ticket-stub-pile.md`](public/ticket-stub-pile.md), or open the tracker at the
@@ -19,7 +19,6 @@ found — is a Claude skill in [`.claude/skills/concert-history/`](.claude/skill
 ## Layout
 
 ```
-stub-pile-data.json     PRIVATE master (git-ignored). Single source of truth.
 build/                  build.py + page templates. Turns the master into everything below.
 public/                 ticket-stub-pile.json / .csv / .md — the public rows. Generated.
 docs/index.html         the tracker page, public data only. Generated. Served by GitHub Pages.
@@ -28,7 +27,9 @@ scripts/pre-commit      guard: no private files, no stale outputs, no names in p
 .github/workflows/      the same guard, run on every push.
 ```
 
-Files that never enter git: `stub-pile-data.json`, `stub-pile.html`, `stub-pile.jsx`,
+The private master and the private tracker live in a separate private repository, cloned
+beside this one; the build reads the master from there. Files that never enter this repo:
+`stub-pile-data.json`, `stub-pile.html`, `stub-pile.jsx`,
 `stub-pile-shows.jsx`, and any export the tracker downloads (`.docx`, `.xlsx`, `.csv`).
 
 ## What is and isn't published
@@ -51,10 +52,10 @@ repeat the check.
 ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 
 # every change
-#   1. edit stub-pile-data.json  (or Export → .json from the tracker and replace it)
-#   2. rebuild
+#   1. edit stub-pile-data.json in the private repo (cloned beside this one)
+#   2. rebuild — reads the master from there, writes the private tracker back beside it
 python3 build/build.py
-#   3. commit — the hook re-runs the checks
+#   3. commit and push both repos — the hook re-runs the checks here
 ```
 
 `python3 build/build.py --check` reports whether anything is stale without writing.

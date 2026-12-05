@@ -3,15 +3,20 @@
 
     python3 build/build.py                # build everything
     python3 build/build.py --check        # verify derived files are current (CI / pre-commit)
-    python3 build/build.py --master PATH  # master JSON somewhere other than ./stub-pile-data.json
+    python3 build/build.py --master PATH  # master JSON somewhere other than the default
+
+The master lives in the private repo ticket-stub-pile-private, cloned beside this one
+(../ticket-stub-pile-private/stub-pile-data.json). A ./stub-pile-data.json in this folder,
+if present, wins. Private outputs are written beside the master, so they land in the
+private repo; public outputs are written here.
 
 Inputs
-  stub-pile-data.json          PRIVATE master. Single source of truth. Never committed.
+  stub-pile-data.json          PRIVATE master, kept in the private repo. Never committed here.
   build/stub-pile.html.tmpl    tracker page template  (__DATA_JSON__ etc. are filled in)
   build/stub-pile.jsx.tmpl     React tracker template (__SHOWS_BLOCK__ etc.)
   build/stubs.png              masthead illustration embedded in the .docx export
 
-Private outputs (beside the master; never committed)
+Private outputs (beside the master, i.e. in the private repo; never committed here)
   stub-pile.html               tracker with ALL data baked in (phone / offline copy)
   stub-pile.jsx                React version, same data
   stub-pile-shows.jsx          SHOWS array only
@@ -34,6 +39,13 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+def default_master():
+    local = os.path.join(ROOT, "stub-pile-data.json")
+    if os.path.exists(local):
+        return local
+    return os.path.join(os.path.dirname(ROOT), "ticket-stub-pile-private", "stub-pile-data.json")
 
 PUBLIC_STATUSES = {"attended", "missed"}
 PUBLIC_FIELDS = ["date", "band", "headliner", "support", "tour", "venue", "city", "status", "tags", "rating", "notes", "question"]
@@ -165,12 +177,15 @@ def public_csv(rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--master", default=os.path.join(ROOT, "stub-pile-data.json"))
+    ap.add_argument("--master", default=default_master())
     ap.add_argument("--check", action="store_true", help="fail if any derived file is stale")
     ap.add_argument("--today", default=date.today().isoformat())
     a = ap.parse_args()
 
+    if not os.path.exists(a.master):
+        sys.exit(f"master not found: {a.master}\nClone ticket-stub-pile-private beside this repo, or pass --master PATH.")
     master = json.loads(read(a.master))
+    PRIV = os.path.dirname(os.path.abspath(a.master))
     items = normalise(master["items"])
     exported = master.get("exported", a.today)
     count = len(items)
@@ -190,13 +205,13 @@ def main():
 
     outputs = []
     # ---- private, full-data outputs
-    write(os.path.join(ROOT, "stub-pile.html"), fill(html_t, data_json, count, exported), outputs, a.check)
+    write(os.path.join(PRIV, "stub-pile.html"), fill(html_t, data_json, count, exported), outputs, a.check)
     jsx = (jsx_t.replace("__SHOWS_BLOCK__", shows_block(items).rstrip("\n"))
                 .replace("__COUNT__", str(count))
                 .replace("__EXPORTED__", exported)
                 .replace("__STACK_PNG_B64__", png_b64))
-    write(os.path.join(ROOT, "stub-pile.jsx"), jsx, outputs, a.check)
-    write(os.path.join(ROOT, "stub-pile-shows.jsx"), shows_block(items), outputs, a.check)
+    write(os.path.join(PRIV, "stub-pile.jsx"), jsx, outputs, a.check)
+    write(os.path.join(PRIV, "stub-pile-shows.jsx"), shows_block(items), outputs, a.check)
 
     # ---- public outputs
     rows, leaks, names = public_rows(items, a.today)
@@ -220,7 +235,7 @@ def main():
     print(f"public: {len(rows)} shows  (companion names screened: {len(names)})")
     stale = [p for p, ok in outputs if not ok]
     for p, ok in outputs:
-        print(("  ok     " if ok else ("  STALE  " if a.check else "  wrote  ")) + os.path.relpath(p, ROOT))
+        print(("  ok     " if ok else ("  STALE  " if a.check else "  wrote  ")) + (os.path.relpath(p, ROOT) if os.path.abspath(p).startswith(ROOT + os.sep) else os.path.relpath(p, os.path.dirname(ROOT))))
     if a.check and stale:
         print(f"{len(stale)} derived file(s) out of date — run build/build.py", file=sys.stderr)
         sys.exit(1)

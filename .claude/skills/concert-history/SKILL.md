@@ -12,16 +12,23 @@ record private when it is published.
 
 | | Where | Contains | Who sees it |
 |---|---|---|---|
-| **Private master** | `stub-pile-data.json` in the repo root (git-ignored) | everything: companions, seats, links, upcoming shows | the owner only |
-| **Public copy** | `public/` and `docs/` (committed, GitHub Pages) | past shows only, companions stripped | anyone |
+| **Private master** | `stub-pile-data.json` in the private repo `SirRoughRider/ticket-stub-pile-private` | everything: companions, seats, links, upcoming shows | the owner only |
+| **Public copy** | `public/` and `docs/` in this repo, `SirRoughRider/ticket-stub-pile` (GitHub Pages) | past shows only, companions stripped | anyone |
 
-The repo is `~/Documents/Concert History/` on the owner's Mac. Every change is made to the
-master, then `python3 build/build.py` regenerates all derived files. Never hand-edit a
-generated file. `references/data-and-privacy.md` has the schema, the exact privacy rules, and
-the build steps; read it before touching data.
+The private repo holds data only: the master plus the generated private tracker
+(`stub-pile.html`, `stub-pile.jsx`, `stub-pile-shows.jsx`). The build, the templates, this
+skill and the public files stay in this public repo. Never copy private files into it, and
+never put build code or skill files in the private repo.
 
-Not every session has the repo. In plain chat, work on the JSON the person shares, hand back
-the updated JSON, and remind them to drop it in as the master and rebuild.
+A rebuild from any session: clone both repos side by side → edit
+`../ticket-stub-pile-private/stub-pile-data.json` → `python3 build/build.py` (it finds the
+master there and writes the private tracker beside it) → commit and push the private repo →
+commit and push `public/` and `docs/` here. Never hand-edit a generated file.
+`references/data-and-privacy.md` has the schema, the exact privacy rules, and the build steps;
+read it before touching data.
+
+Not every session can reach the repos. In plain chat, work on the JSON the person shares, hand
+back the updated JSON, and remind them to commit it to the private repo and rebuild.
 
 ## Record schema (one object per show)
 
@@ -42,8 +49,8 @@ published, and only with a date that has passed. Public copies drop `seat`, `com
 3. **Report what you found**, including anything that contradicts what they said.
 4. **Record it** in the master: add, correct, or change status. Never just describe the result.
 5. **Log what's still unknown** as the show's `question`, so it surfaces in "Still to find out".
-6. **Rebuild** when the repo is available, and say what the public copy will and won't show.
-7. **Re-sync the Claude project** after every rebuild: write the Mac's `stub-pile-data.json`, `stub-pile.html` and `stub-pile.jsx` to the project (`claude/stub-pile-data.json`, `claude/stub-pile.html`, `stub-pile.jsx`). The project copy is the only private view reachable away from the Mac, so a skipped sync means the owner can't see upcoming shows from other devices.
+6. **Rebuild and push both repos**: the private repo (master + private tracker) and this one (`public/`, `docs/`). Say what the public copy will and won't show. A change that touches only private fields (companions, seat, link, a future show) leaves the public files unchanged, so only the private repo gets a commit.
+7. **Keep the Claude project copy current** when the session has the "Concert History" project: write `claude/stub-pile-data.json` and `claude/stub-pile.html` there too. It is a backup; the private repo wins if they disagree.
 
 ## Recording rules
 

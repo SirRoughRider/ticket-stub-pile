@@ -13,10 +13,13 @@ Read this before adding, editing, or publishing anything.
 ## The files
 
 ```
-stub-pile-data.json        PRIVATE master — the only file you edit by hand. Git-ignored.
-stub-pile.html             PRIVATE tracker, all data baked in. Git-ignored. Generated.
-stub-pile.jsx              PRIVATE React tracker. Git-ignored. Generated.
-stub-pile-shows.jsx        PRIVATE SHOWS array only. Git-ignored. Generated.
+In the PRIVATE repo, SirRoughRider/ticket-stub-pile-private (data only):
+stub-pile-data.json        PRIVATE master — the only file you edit by hand.
+stub-pile.html             PRIVATE tracker, all data baked in. Generated.
+stub-pile.jsx              PRIVATE React tracker. Generated.
+stub-pile-shows.jsx        PRIVATE SHOWS array only. Generated.
+
+In the PUBLIC repo, SirRoughRider/ticket-stub-pile (code, skill, public output):
 public/ticket-stub-pile.json   public rows. Committed. Generated.
 public/ticket-stub-pile.csv    same rows, flat. Committed. Generated.
 public/ticket-stub-pile.md     same rows by year, readable. Committed. Generated.
@@ -25,6 +28,12 @@ build/build.py             the generator. build/*.tmpl are the page templates.
 ```
 
 "Generated" means: never hand-edit; change the master or the template and rebuild.
+
+Clone the two repos side by side. `build/build.py` looks for `./stub-pile-data.json` first,
+then `../ticket-stub-pile-private/stub-pile-data.json`; `--master PATH` overrides both. Private
+outputs are written beside the master, public outputs into the public repo. The private file
+names stay in the public repo's `.gitignore` and are refused by the hook and CI, so a stray
+copy can't be committed there.
 
 ## Record schema
 
@@ -96,10 +105,10 @@ python3 build/build.py --check    # exit 1 if anything is stale; exit 2 on a pri
 
 Typical change:
 
-1. Edit `stub-pile-data.json` (or import the app's Export → .json as the new master).
+1. Edit `stub-pile-data.json` in the private repo (or commit the app's Export → .json there as the new master).
 2. Bump `exported` to today; the build fixes `count`.
 3. `python3 build/build.py` and read the summary line — the counts should match what you expect.
-4. Commit. The hook re-runs the check.
+4. Commit and push the private repo. Commit and push `public/` and `docs/` in the public repo if they changed; the hook re-runs the check.
 
 If the person edited shows inside the app, their edits are only in that page's memory. Have
 them Export → .json and treat that download as the new master before doing anything else.
@@ -107,6 +116,6 @@ them Export → .json and treat that download as the new master before doing any
 ## Working without the repo
 
 In a plain chat session, the master is whatever JSON the person shares. Return the full
-updated JSON (same shape, newest first), state the counts, and tell them to save it as
-`stub-pile-data.json` and run the build. Don't produce a public copy by hand — the build is
+updated JSON (same shape, newest first), state the counts, and tell them to commit it to the
+private repo as `stub-pile-data.json` and run the build. Don't produce a public copy by hand — the build is
 the only path that applies the privacy contract.
