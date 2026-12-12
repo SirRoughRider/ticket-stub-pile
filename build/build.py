@@ -237,7 +237,7 @@ def main():
         write(os.path.join(ROOT, "public", "ticket-stub-pile.json"), pub_json, outputs, a.check)
         write(os.path.join(ROOT, "public", "ticket-stub-pile.csv"), public_csv(rows), outputs, a.check)
         write(os.path.join(ROOT, "public", "ticket-stub-pile.md"), public_md(rows, a.today) + "\n", outputs, a.check)
-        pub_items = [{**{k: "" for k in ALL_FIELDS}, "rating": 0, **r, "id": seed_id(r["band"], r["date"])} for r in rows]
+        pub_items = [{**{k: "" for k in ALL_FIELDS if k != "public_after"}, "rating": 0, **r, "id": seed_id(r["band"], r["date"])} for r in rows]
         write(os.path.join(ROOT, "docs", "index.html"),
               fill(html_t, json.dumps(pub_items, indent=2, ensure_ascii=False), len(rows), a.today, public=True), outputs, a.check)
 
