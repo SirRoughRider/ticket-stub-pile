@@ -30,7 +30,8 @@ Public outputs (safe to commit / publish)
 
 Privacy rules applied to the public set (see README):
   * status must be "attended" or "missed" — no tickets / wishlist / anything dated in the future
-  * companions, seat, link, id are dropped
+  * rows with public_after (YYYY-MM-DD) stay private until that date
+  * companions, seat, link, id, public_after are dropped
   * notes are scanned for every companion name that appears anywhere in the master;
     a hit aborts the build so a name never slips out through prose
 """
@@ -52,7 +53,7 @@ PUBLIC_STATUSES = {"attended", "missed"}
 PUBLIC_FIELDS = ["date", "band", "headliner", "support", "tour", "venue", "city", "status", "tags", "rating", "notes", "question"]
 SHOWS_KEYS = ["band", "date", "companions", "tags", "venue", "city", "tour", "headliner", "support", "notes", "question", "status"]
 ALL_FIELDS = ["band", "headliner", "support", "tour", "venue", "city", "date", "status", "seat",
-              "companions", "tags", "rating", "link", "notes", "question", "id"]
+              "companions", "tags", "rating", "link", "notes", "question", "id", "public_after"]
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -126,6 +127,8 @@ def public_rows(items, today):
             continue
         if r["date"] and r["date"] > today:
             continue
+        if r.get("public_after") and today < r["public_after"]:
+            continue  # embargoed: stays private until this date
         pub = {k: r[k] for k in PUBLIC_FIELDS}
         text = " ".join(str(pub.get(k, "")) for k in ("notes", "question", "tour", "support", "headliner"))
         for n in sorted(names):

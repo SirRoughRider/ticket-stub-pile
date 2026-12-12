@@ -39,12 +39,14 @@ back the updated JSON, and remind them to commit it to the private repo and rebu
 `band`, `headliner` (only when it wasn't `band`), `support` (comma list; parentheticals allowed), `tour`, `venue` (the name on the
 ticket that night), `city` (`City, ST`), `date` (`YYYY-MM-DD`, may be empty if unknown),
 `status`, `seat`, `companions` (comma list — **the only field where a person's name may
-appear**), `tags` (comma list), `rating` (0–5), `link`, `notes`, `question`, `id`.
+appear**), `tags` (comma list), `rating` (0–5), `link`, `notes`, `question`, `id`, and
+optional `public_after` (`YYYY-MM-DD`: keep the show off the public site until then).
 Master file: `{ "exported": "YYYY-MM-DD", "count": N, "items": [ ... ] }`, newest first.
 
 Status: `wishlist` → `tickets` → `attended` or `missed`. Only `attended` and `missed` are
-published, and only with a date that has passed. Public copies drop `seat`, `companions`,
-`link`, `id`.
+published, and only with a date that has passed and any `public_after` date reached. Public
+copies drop `seat`, `companions`, `link`, `id`, `public_after`. When someone says a show must
+stay quiet until a date, set `public_after`, and rebuild once that date arrives.
 
 ## The loop
 

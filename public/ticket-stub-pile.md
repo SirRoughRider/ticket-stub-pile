@@ -1,6 +1,6 @@
 # Concert history
 
-63 shows, 49 artists. Generated 2026-12-05 from the private master — see the README for what is and isn't published here.
+63 shows, 49 artists. Generated 2026-12-12 from the private master — see the README for what is and isn't published here.
 
 ## 2026
 

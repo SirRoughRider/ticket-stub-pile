@@ -62,6 +62,7 @@ One object per show in `items`, newest first. The master file wraps them:
 | `notes` | string | published — the detail that makes the night specific |
 | `question` | string | published — what's still unresolved; drives "Still to find out" |
 | `id` | string | `seed-<band10>-<date>`; generated if missing |
+| `public_after` | string | optional, private. `YYYY-MM-DD`: keep the show off the public site until this date, even after it's attended (an embargoed taping, a surprise). Omit it otherwise. |
 
 Identity is `band` + `date`. Splitting comma lists follows the app's rule: split on commas
 that are not inside parentheses.
@@ -83,8 +84,9 @@ When a show passes: `tickets` → `attended` or `missed`, and remove the `upcomi
 
 The public set is produced only by `build/build.py`, which:
 
-1. keeps rows whose status is `attended` or `missed` and whose date is not in the future;
-2. drops `seat`, `companions`, `link`, `id` (`headliner` and `support` are published);
+1. keeps rows whose status is `attended` or `missed`, whose date is not in the future, and
+   whose `public_after` date (if any) has arrived;
+2. drops `seat`, `companions`, `link`, `id`, `public_after` (`headliner` and `support` are published);
 3. collects every name that appears in any `companions` field in the master and refuses to
    build if any of those names appears in a published field (`notes`, `question`, `tour`,
    `support`) — so a companion cannot leak through prose;
@@ -93,6 +95,9 @@ The public set is produced only by `build/build.py`, which:
 
 The pre-commit hook and the CI workflow run `build/build.py --check`, which fails if any
 committed file is stale relative to the master or if a private filename is staged.
+
+An embargoed show appears only when a build runs on or after its `public_after` date — nothing
+rebuilds on its own, so rebuild and push once the date passes.
 
 What this does **not** protect: prose that identifies someone without naming them ("went with my
 wife"). Keep that kind of phrase out of `notes`; put people in `companions` only.
