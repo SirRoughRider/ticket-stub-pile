@@ -1,6 +1,6 @@
 # Concert history
 
-63 shows, 49 artists. Generated 2026-12-12 from the private master — see the README for what is and isn't published here.
+63 shows, 49 artists. Generated 2026-12-17 from the private master — see the README for what is and isn't published here.
 
 ## 2026
 
@@ -109,7 +109,7 @@
   - also on the bill: 10 Years, The Dead Deads
 - **Mar 23** — **Highly Suspect** — The Bomb Factory · Dallas, TX
   - also on the bill: The Unlikely Candidates
-  - Friday; doors 7, show 8. First of two Bomb Factory nights with them — the MCID show followed 18 months later.
+  - Friday; doors 7, show 8. They came back to this room in Sep 2019 on the MCID tour.
 - **Mar 3** — **AWOLNATION** — The Pavilion at Toyota Music Factory · Irving, TX _(Here Come the Runts Tour)_
   - also on the bill: Nothing But Thieves, Irontom
 
